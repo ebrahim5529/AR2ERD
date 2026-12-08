@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ar2erd.local/schemas/pretraining_schema.json",
+  "title": "AR2ERD General Arabic Pretraining Schema v1.0",
+  "description": "One JSONL row = one Arabic text document/chunk for language pretraining. No entities, relationships, or ERD.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "doc_id", "language", "text"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "doc_id": {
+      "type": "string",
+      "pattern": "^AR_PRE_[0-9]{6,}$",
+      "description": "Stable document/chunk id"
+    },
+    "language": {
+      "type": "string",
+      "const": "ar"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "general",
+        "educational",
+        "scientific",
+        "administrative",
+        "professional",
+        "narrative",
+        "news",
+        "other"
+      ],
+      "description": "Coarse content source category"
+    },
+    "license": {
+      "type": ["string", "null"]
+    },
+    "url": {
+      "type": ["string", "null"]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 20,
+      "description": "Continuous Arabic text for next-token / LM pretraining"
+    },
+    "approx_tokens": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "Optional token estimate after tokenizer exists"
+    },
+    "notes": {
+      "type": ["string", "null"]
+    }
+  }
+}

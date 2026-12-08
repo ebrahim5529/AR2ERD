@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ar2erd.local/schemas/common_defs.json",
+  "title": "AR2ERD Common Definitions",
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "extractionMethod": {
+      "type": "string",
+      "enum": ["explicit", "inferred"]
+    },
+    "certainty": {
+      "type": "string",
+      "enum": [
+        "EXPLICIT",
+        "INFERRED",
+        "UNKNOWN",
+        "NOT_SPECIFIED",
+        "AMBIGUOUS"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_text",
+        "start_char",
+        "end_char",
+        "extraction_method"
+      ],
+      "properties": {
+        "source_text": { "$ref": "#/$defs/nonEmptyString" },
+        "start_char": { "type": "integer", "minimum": 0 },
+        "end_char": { "type": "integer", "minimum": 0 },
+        "extraction_method": { "$ref": "#/$defs/extractionMethod" },
+        "inference_rule": {
+          "type": ["string", "null"],
+          "description": "Required conceptually when extraction_method is inferred"
+        },
+        "confidence": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "null for gold/manual annotation when unavailable"
+        }
+      }
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "education",
+        "healthcare",
+        "ecommerce",
+        "hr",
+        "banking",
+        "inventory",
+        "library",
+        "projects",
+        "reservations",
+        "general"
+      ]
+    },
+    "complexity": {
+      "type": "string",
+      "enum": ["beginner", "intermediate", "advanced", "complex"]
+    },
+    "dataType": {
+      "type": "string",
+      "enum": [
+        "string",
+        "integer",
+        "decimal",
+        "boolean",
+        "date",
+        "datetime",
+        "text",
+        "unknown"
+      ]
+    },
+    "keyType": {
+      "type": "string",
+      "enum": ["PK", "FK", "PK_FK", "CK", "UNIQUE", "none"]
+    },
+    "entityType": {
+      "type": "string",
+      "enum": ["strong", "weak"]
+    },
+    "cardinality": {
+      "type": "string",
+      "enum": ["1:1", "1:N", "N:1", "M:N", "unknown"]
+    },
+    "participationKind": {
+      "type": "string",
+      "enum": ["mandatory", "optional", "unknown", "not_specified", "ambiguous"]
+    }
+  }
+}

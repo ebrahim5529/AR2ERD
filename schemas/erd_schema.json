@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ar2erd.local/schemas/erd_schema.json",
+  "title": "AR2ERD Stage 4 – Logical ERD",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entities", "relationships"],
+  "properties": {
+    "erd_level": {
+      "type": "string",
+      "const": "logical",
+      "default": "logical"
+    },
+    "entities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "source_entity_id", "attributes"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "source_entity_id": {
+            "type": ["string", "null"],
+            "description": "Null for synthetic junction entities created in Stage 4"
+          },
+          "is_junction": { "type": "boolean", "default": false },
+          "attributes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "key"],
+              "properties": {
+                "name": { "type": "string" },
+                "data_type": { "type": "string" },
+                "key": {
+                  "type": "string",
+                  "enum": ["PK", "FK", "PK_FK", "CK", "UNIQUE", "none"]
+                },
+                "nullable": { "type": ["boolean", "null"] },
+                "source_attribute_id": { "type": ["string", "null"] },
+                "references": {
+                  "type": ["object", "null"],
+                  "properties": {
+                    "entity": { "type": "string" },
+                    "attribute": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "cardinality"],
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "cardinality": {
+            "type": "string",
+            "enum": ["1:1", "1:N", "N:1", "M:N", "unknown"]
+          },
+          "source_relationship_id": { "type": ["string", "null"] },
+          "name": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "notes": {
+      "type": ["string", "null"],
+      "description": "e.g. M:N resolved via Enrollment junction"
+    }
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "AR2ERD_000006",
+  "scenario_id": "MED_APPT_0006",
+  "metadata": {
+    "domain": "healthcare",
+    "language": "ar",
+    "complexity": "beginner",
+    "source_type": "hybrid",
+    "erd_level": "logical"
+  },
+  "input": {
+    "requirement_text": "يجب أن يدير نظام العيادة بيانات المرضى والأطباء. على أن يتضمن كل مريض رقم ملفواسماً. على أن يتضمن كل طبيب رقماًوتخصصاً. كما يمكن لكل مريض حجز مواعيد مع عدة الأطباء، ويستقبل كل طبيب عدة المرضى."
+  },
+  "outputs": {
+    "stage_1_entities": {
+      "entities": [
+        {
+          "entity_id": "E001",
+          "name_ar": "مريض",
+          "name_en": "Patient",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "المرضى",
+            "start_char": 32,
+            "end_char": 38,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        },
+        {
+          "entity_id": "E002",
+          "name_ar": "طبيب",
+          "name_en": "Doctor",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "الأطباء",
+            "start_char": 40,
+            "end_char": 47,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "stage_2_attributes": {
+      "entity_attributes": [
+        {
+          "entity_id": "E001",
+          "attributes": [
+            {
+              "attribute_id": "A001",
+              "name_ar": "رقم الملف",
+              "name_en": "patient_id",
+              "data_type": "integer",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "رقم ملف",
+                "start_char": 70,
+                "end_char": 77,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A002",
+              "name_ar": "الاسم",
+              "name_en": "name",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "اسماً",
+                "start_char": 78,
+                "end_char": 83,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        },
+        {
+          "entity_id": "E002",
+          "attributes": [
+            {
+              "attribute_id": "A003",
+              "name_ar": "رقم الطبيب",
+              "name_en": "doctor_id",
+              "data_type": "integer",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "رقماً",
+                "start_char": 106,
+                "end_char": 111,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A004",
+              "name_ar": "التخصص",
+              "name_en": "specialty",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "تخصصاً",
+                "start_char": 112,
+                "end_char": 118,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "stage_3_relationships": {
+      "relationships": [
+        {
+          "relationship_id": "R001",
+          "source_entity_id": "E001",
+          "target_entity_id": "E002",
+          "name_ar": "يحجز موعداً مع",
+          "name_en": "BooksAppointment",
+          "cardinality": "M:N",
+          "cardinality_certainty": "EXPLICIT",
+          "participation": {
+            "E001": "optional",
+            "E002": "optional"
+          },
+          "is_identifying": false,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "حجز",
+            "start_char": 138,
+            "end_char": 141,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "stage_4_erd": {
+      "erd_level": "logical",
+      "entities": [
+        {
+          "name": "Patient",
+          "source_entity_id": "E001",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "patient_id",
+              "data_type": "integer",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A001",
+              "references": null
+            },
+            {
+              "name": "name",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A002",
+              "references": null
+            }
+          ]
+        },
+        {
+          "name": "Doctor",
+          "source_entity_id": "E002",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "doctor_id",
+              "data_type": "integer",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A003",
+              "references": null
+            },
+            {
+              "name": "specialty",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A004",
+              "references": null
+            }
+          ]
+        },
+        {
+          "name": "PatientDoctorLink",
+          "source_entity_id": null,
+          "is_junction": true,
+          "attributes": [
+            {
+              "name": "patient_id",
+              "data_type": "integer",
+              "key": "PK_FK",
+              "nullable": false,
+              "source_attribute_id": null,
+              "references": {
+                "entity": "Patient",
+                "attribute": "patient_id"
+              }
+            },
+            {
+              "name": "doctor_id",
+              "data_type": "integer",
+              "key": "PK_FK",
+              "nullable": false,
+              "source_attribute_id": null,
+              "references": {
+                "entity": "Doctor",
+                "attribute": "doctor_id"
+              }
+            }
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "from": "Patient",
+          "to": "PatientDoctorLink",
+          "cardinality": "1:N",
+          "source_relationship_id": "R001",
+          "name": "BooksAppointment"
+        },
+        {
+          "from": "Doctor",
+          "to": "PatientDoctorLink",
+          "cardinality": "1:N",
+          "source_relationship_id": "R001",
+          "name": "BooksAppointment"
+        }
+      ],
+      "notes": "M:N resolved via junction entity for Logical ERD"
+    }
+  },
+  "provenance": {
+    "generation_method": "hybrid",
+    "template_id": "MED_APPT",
+    "annotator_id": "generator_v1",
+    "reviewer_id": null,
+    "review_status": "pending",
+    "guidelines_version": "0.1-draft"
+  },
+  "validation": {
+    "structural_valid": true,
+    "semantic_valid": null,
+    "human_reviewed": false,
+    "notes": "template-generated pilot sample"
+  }
+}

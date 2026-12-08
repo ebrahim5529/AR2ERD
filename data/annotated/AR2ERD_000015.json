@@ -1,0 +1,452 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "AR2ERD_000015",
+  "scenario_id": "INV_SUP_0015",
+  "metadata": {
+    "domain": "inventory",
+    "language": "ar",
+    "complexity": "intermediate",
+    "source_type": "hybrid",
+    "erd_level": "logical"
+  },
+  "input": {
+    "requirement_text": "يحتاج نظام التوريد إلى حفظ بيانات الموردون والأصناف وأوامر الشراء. على أن يتضمن كل مورد رقماًواسماً. حيث يكون لكل صنف رمزاًووصفاً. بحيث يمتلك كل أمر شراء رقماًوتاريخاً. كما يمكن لكل مورد توفير عدة الأصناف، ويأتي كل صنف من عدة الموردون. ويمكن لكل مورد إصدار عدة أوامر الشراء."
+  },
+  "outputs": {
+    "stage_1_entities": {
+      "entities": [
+        {
+          "entity_id": "E001",
+          "name_ar": "مورد",
+          "name_en": "Supplier",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "الموردون",
+            "start_char": 34,
+            "end_char": 42,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        },
+        {
+          "entity_id": "E002",
+          "name_ar": "صنف",
+          "name_en": "Item",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "الأصناف",
+            "start_char": 44,
+            "end_char": 51,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        },
+        {
+          "entity_id": "E003",
+          "name_ar": "أمر شراء",
+          "name_en": "PurchaseOrder",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "أوامر الشراء",
+            "start_char": 53,
+            "end_char": 65,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "stage_2_attributes": {
+      "entity_attributes": [
+        {
+          "entity_id": "E001",
+          "attributes": [
+            {
+              "attribute_id": "A001",
+              "name_ar": "رقم المورد",
+              "name_en": "supplier_id",
+              "data_type": "integer",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "رقماً",
+                "start_char": 88,
+                "end_char": 93,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A002",
+              "name_ar": "الاسم",
+              "name_en": "name",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "اسماً",
+                "start_char": 94,
+                "end_char": 99,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        },
+        {
+          "entity_id": "E002",
+          "attributes": [
+            {
+              "attribute_id": "A003",
+              "name_ar": "رمز الصنف",
+              "name_en": "item_sku",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "رمزاً",
+                "start_char": 118,
+                "end_char": 123,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A004",
+              "name_ar": "الوصف",
+              "name_en": "description",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "وصفاً",
+                "start_char": 124,
+                "end_char": 129,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        },
+        {
+          "entity_id": "E003",
+          "attributes": [
+            {
+              "attribute_id": "A005",
+              "name_ar": "رقم الأمر",
+              "name_en": "po_id",
+              "data_type": "integer",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "رقماً",
+                "start_char": 154,
+                "end_char": 159,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A006",
+              "name_ar": "التاريخ",
+              "name_en": "po_date",
+              "data_type": "date",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "تاريخاً",
+                "start_char": 160,
+                "end_char": 167,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "stage_3_relationships": {
+      "relationships": [
+        {
+          "relationship_id": "R001",
+          "source_entity_id": "E001",
+          "target_entity_id": "E002",
+          "name_ar": "يوفر",
+          "name_en": "Supplies",
+          "cardinality": "M:N",
+          "cardinality_certainty": "EXPLICIT",
+          "participation": {
+            "E001": "optional",
+            "E002": "optional"
+          },
+          "is_identifying": false,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "توفير",
+            "start_char": 187,
+            "end_char": 192,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        },
+        {
+          "relationship_id": "R002",
+          "source_entity_id": "E001",
+          "target_entity_id": "E003",
+          "name_ar": "يصدر",
+          "name_en": "Issues",
+          "cardinality": "1:N",
+          "cardinality_certainty": "EXPLICIT",
+          "participation": {
+            "E001": "optional",
+            "E003": "optional"
+          },
+          "is_identifying": false,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "إصدار",
+            "start_char": 251,
+            "end_char": 256,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "stage_4_erd": {
+      "erd_level": "logical",
+      "entities": [
+        {
+          "name": "Supplier",
+          "source_entity_id": "E001",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "supplier_id",
+              "data_type": "integer",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A001",
+              "references": null
+            },
+            {
+              "name": "name",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A002",
+              "references": null
+            }
+          ]
+        },
+        {
+          "name": "Item",
+          "source_entity_id": "E002",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "item_sku",
+              "data_type": "string",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A003",
+              "references": null
+            },
+            {
+              "name": "description",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A004",
+              "references": null
+            }
+          ]
+        },
+        {
+          "name": "PurchaseOrder",
+          "source_entity_id": "E003",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "po_id",
+              "data_type": "integer",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A005",
+              "references": null
+            },
+            {
+              "name": "po_date",
+              "data_type": "date",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A006",
+              "references": null
+            }
+          ]
+        },
+        {
+          "name": "SupplierItemLink",
+          "source_entity_id": null,
+          "is_junction": true,
+          "attributes": [
+            {
+              "name": "supplier_id",
+              "data_type": "integer",
+              "key": "PK_FK",
+              "nullable": false,
+              "source_attribute_id": null,
+              "references": {
+                "entity": "Supplier",
+                "attribute": "supplier_id"
+              }
+            },
+            {
+              "name": "item_sku",
+              "data_type": "string",
+              "key": "PK_FK",
+              "nullable": false,
+              "source_attribute_id": null,
+              "references": {
+                "entity": "Item",
+                "attribute": "item_sku"
+              }
+            }
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "from": "Supplier",
+          "to": "SupplierItemLink",
+          "cardinality": "1:N",
+          "source_relationship_id": "R001",
+          "name": "Supplies"
+        },
+        {
+          "from": "Item",
+          "to": "SupplierItemLink",
+          "cardinality": "1:N",
+          "source_relationship_id": "R001",
+          "name": "Supplies"
+        },
+        {
+          "from": "Supplier",
+          "to": "PurchaseOrder",
+          "cardinality": "1:N",
+          "source_relationship_id": "R002",
+          "name": "Issues"
+        }
+      ],
+      "notes": "M:N resolved via junction entity for Logical ERD"
+    }
+  },
+  "provenance": {
+    "generation_method": "hybrid",
+    "template_id": "INV_SUP",
+    "annotator_id": "generator_v1",
+    "reviewer_id": null,
+    "review_status": "pending",
+    "guidelines_version": "0.1-draft"
+  },
+  "validation": {
+    "structural_valid": true,
+    "semantic_valid": null,
+    "human_reviewed": false,
+    "notes": "template-generated pilot sample"
+  }
+}

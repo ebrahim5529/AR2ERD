@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "AR2ERD_000018",
+  "scenario_id": "GEN_USER_0018",
+  "metadata": {
+    "domain": "general",
+    "language": "ar",
+    "complexity": "intermediate",
+    "source_type": "hybrid",
+    "erd_level": "logical"
+  },
+  "input": {
+    "requirement_text": "يجب أن يدير النظام الإداري بيانات المستخدمون والأدوار. على أن يتضمن كل مستخدم اسم مستخدموبريداً. بحيث يمتلك كل دور رمزاًواسماً. كما يمكن لكل مستخدم منح عدة الأدوار، ويُسند كل دور إلى عدة المستخدمون."
+  },
+  "outputs": {
+    "stage_1_entities": {
+      "entities": [
+        {
+          "entity_id": "E001",
+          "name_ar": "مستخدم",
+          "name_en": "User",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "المستخدمون",
+            "start_char": 34,
+            "end_char": 44,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        },
+        {
+          "entity_id": "E002",
+          "name_ar": "دور",
+          "name_en": "Role",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "الأدوار",
+            "start_char": 46,
+            "end_char": 53,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "stage_2_attributes": {
+      "entity_attributes": [
+        {
+          "entity_id": "E001",
+          "attributes": [
+            {
+              "attribute_id": "A001",
+              "name_ar": "اسم المستخدم",
+              "name_en": "username",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "اسم مستخدم",
+                "start_char": 78,
+                "end_char": 88,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A002",
+              "name_ar": "البريد",
+              "name_en": "email",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "بريداً",
+                "start_char": 89,
+                "end_char": 95,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        },
+        {
+          "entity_id": "E002",
+          "attributes": [
+            {
+              "attribute_id": "A003",
+              "name_ar": "رمز الدور",
+              "name_en": "role_id",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "رمزاً",
+                "start_char": 115,
+                "end_char": 120,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A004",
+              "name_ar": "اسم الدور",
+              "name_en": "role_name",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "اسماً",
+                "start_char": 121,
+                "end_char": 126,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "stage_3_relationships": {
+      "relationships": [
+        {
+          "relationship_id": "R001",
+          "source_entity_id": "E001",
+          "target_entity_id": "E002",
+          "name_ar": "يُمنح",
+          "name_en": "Assigned",
+          "cardinality": "M:N",
+          "cardinality_certainty": "EXPLICIT",
+          "participation": {
+            "E001": "optional",
+            "E002": "optional"
+          },
+          "is_identifying": false,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "منح",
+            "start_char": 148,
+            "end_char": 151,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "stage_4_erd": {
+      "erd_level": "logical",
+      "entities": [
+        {
+          "name": "User",
+          "source_entity_id": "E001",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "username",
+              "data_type": "string",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A001",
+              "references": null
+            },
+            {
+              "name": "email",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A002",
+              "references": null
+            }
+          ]
+        },
+        {
+          "name": "Role",
+          "source_entity_id": "E002",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "role_id",
+              "data_type": "string",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A003",
+              "references": null
+            },
+            {
+              "name": "role_name",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A004",
+              "references": null
+            }
+          ]
+        },
+        {
+          "name": "UserRoleLink",
+          "source_entity_id": null,
+          "is_junction": true,
+          "attributes": [
+            {
+              "name": "username",
+              "data_type": "string",
+              "key": "PK_FK",
+              "nullable": false,
+              "source_attribute_id": null,
+              "references": {
+                "entity": "User",
+                "attribute": "username"
+              }
+            },
+            {
+              "name": "role_id",
+              "data_type": "string",
+              "key": "PK_FK",
+              "nullable": false,
+              "source_attribute_id": null,
+              "references": {
+                "entity": "Role",
+                "attribute": "role_id"
+              }
+            }
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "from": "User",
+          "to": "UserRoleLink",
+          "cardinality": "1:N",
+          "source_relationship_id": "R001",
+          "name": "Assigned"
+        },
+        {
+          "from": "Role",
+          "to": "UserRoleLink",
+          "cardinality": "1:N",
+          "source_relationship_id": "R001",
+          "name": "Assigned"
+        }
+      ],
+      "notes": "M:N resolved via junction entity for Logical ERD"
+    }
+  },
+  "provenance": {
+    "generation_method": "hybrid",
+    "template_id": "GEN_USER",
+    "annotator_id": "generator_v1",
+    "reviewer_id": null,
+    "review_status": "pending",
+    "guidelines_version": "0.1-draft"
+  },
+  "validation": {
+    "structural_valid": true,
+    "semantic_valid": null,
+    "human_reviewed": false,
+    "notes": "template-generated pilot sample"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "AR2ERD_000020",
+  "scenario_id": "GEN_SPARSE_0020",
+  "metadata": {
+    "domain": "general",
+    "language": "ar",
+    "complexity": "beginner",
+    "source_type": "hybrid",
+    "erd_level": "logical"
+  },
+  "input": {
+    "requirement_text": "يحتاج النظام إلى حفظ بيانات العملاء. وتشمل الاسمورقم الهاتف."
+  },
+  "outputs": {
+    "stage_1_entities": {
+      "entities": [
+        {
+          "entity_id": "E001",
+          "name_ar": "عميل",
+          "name_en": "Customer",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "العملاء",
+            "start_char": 28,
+            "end_char": 35,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "stage_2_attributes": {
+      "entity_attributes": [
+        {
+          "entity_id": "E001",
+          "attributes": [
+            {
+              "attribute_id": "A001",
+              "name_ar": "الاسم",
+              "name_en": "name",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "الاسم",
+                "start_char": 43,
+                "end_char": 48,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A002",
+              "name_ar": "رقم الهاتف",
+              "name_en": "phone",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "رقم الهاتف",
+                "start_char": 49,
+                "end_char": 59,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "stage_3_relationships": {
+      "relationships": []
+    },
+    "stage_4_erd": {
+      "erd_level": "logical",
+      "entities": [
+        {
+          "name": "Customer",
+          "source_entity_id": "E001",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "name",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A001",
+              "references": null
+            },
+            {
+              "name": "phone",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A002",
+              "references": null
+            }
+          ]
+        }
+      ],
+      "relationships": [],
+      "notes": null
+    }
+  },
+  "provenance": {
+    "generation_method": "hybrid",
+    "template_id": "GEN_SPARSE",
+    "annotator_id": "generator_v1",
+    "reviewer_id": null,
+    "review_status": "pending",
+    "guidelines_version": "0.1-draft"
+  },
+  "validation": {
+    "structural_valid": true,
+    "semantic_valid": null,
+    "human_reviewed": false,
+    "notes": "template-generated pilot sample"
+  }
+}

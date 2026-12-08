@@ -1,0 +1,452 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "AR2ERD_000019",
+  "scenario_id": "GEN_TICKET_0019",
+  "metadata": {
+    "domain": "general",
+    "language": "ar",
+    "complexity": "advanced",
+    "source_type": "hybrid",
+    "erd_level": "logical"
+  },
+  "input": {
+    "requirement_text": "يجب أن يدير نظام التذاكر بيانات المستخدمين والتذاكر والأقسام. بحيث يمتلك كل مستخدم رقماًواسماً. بحيث يمتلك كل تذكرة رقماًوعنواناًوحالة. حيث يكون لكل قسم رمزاًواسماً. ويمكن لكل مستخدم فتح عدة التذاكر. ويرتبط كل تذكرة بـقسم واحد عبر تُحوَّل إلى."
+  },
+  "outputs": {
+    "stage_1_entities": {
+      "entities": [
+        {
+          "entity_id": "E001",
+          "name_ar": "مستخدم",
+          "name_en": "User",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "المستخدمين",
+            "start_char": 32,
+            "end_char": 42,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        },
+        {
+          "entity_id": "E002",
+          "name_ar": "تذكرة",
+          "name_en": "Ticket",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "التذاكر",
+            "start_char": 44,
+            "end_char": 51,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        },
+        {
+          "entity_id": "E003",
+          "name_ar": "قسم",
+          "name_en": "Department",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "الأقسام",
+            "start_char": 53,
+            "end_char": 60,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "stage_2_attributes": {
+      "entity_attributes": [
+        {
+          "entity_id": "E001",
+          "attributes": [
+            {
+              "attribute_id": "A001",
+              "name_ar": "رقم المستخدم",
+              "name_en": "user_id",
+              "data_type": "integer",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "رقماً",
+                "start_char": 83,
+                "end_char": 88,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A002",
+              "name_ar": "الاسم",
+              "name_en": "name",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "اسماً",
+                "start_char": 89,
+                "end_char": 94,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        },
+        {
+          "entity_id": "E002",
+          "attributes": [
+            {
+              "attribute_id": "A003",
+              "name_ar": "رقم التذكرة",
+              "name_en": "ticket_id",
+              "data_type": "integer",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "رقماً",
+                "start_char": 116,
+                "end_char": 121,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A004",
+              "name_ar": "العنوان",
+              "name_en": "title",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "عنواناً",
+                "start_char": 122,
+                "end_char": 129,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A005",
+              "name_ar": "الحالة",
+              "name_en": "status",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "حالة",
+                "start_char": 130,
+                "end_char": 134,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        },
+        {
+          "entity_id": "E003",
+          "attributes": [
+            {
+              "attribute_id": "A006",
+              "name_ar": "رمز القسم",
+              "name_en": "dept_id",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "رمزاً",
+                "start_char": 153,
+                "end_char": 158,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A007",
+              "name_ar": "الاسم",
+              "name_en": "name",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "اسماً",
+                "start_char": 159,
+                "end_char": 164,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "stage_3_relationships": {
+      "relationships": [
+        {
+          "relationship_id": "R001",
+          "source_entity_id": "E001",
+          "target_entity_id": "E002",
+          "name_ar": "يفتح",
+          "name_en": "Opens",
+          "cardinality": "1:N",
+          "cardinality_certainty": "EXPLICIT",
+          "participation": {
+            "E001": "optional",
+            "E002": "optional"
+          },
+          "is_identifying": false,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "فتح",
+            "start_char": 183,
+            "end_char": 186,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        },
+        {
+          "relationship_id": "R002",
+          "source_entity_id": "E002",
+          "target_entity_id": "E003",
+          "name_ar": "تُحوَّل إلى",
+          "name_en": "AssignedTo",
+          "cardinality": "N:1",
+          "cardinality_certainty": "EXPLICIT",
+          "participation": {
+            "E002": "optional",
+            "E003": "optional"
+          },
+          "is_identifying": false,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "تُحوَّل إلى",
+            "start_char": 231,
+            "end_char": 242,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "stage_4_erd": {
+      "erd_level": "logical",
+      "entities": [
+        {
+          "name": "User",
+          "source_entity_id": "E001",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "user_id",
+              "data_type": "integer",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A001",
+              "references": null
+            },
+            {
+              "name": "name",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A002",
+              "references": null
+            }
+          ]
+        },
+        {
+          "name": "Ticket",
+          "source_entity_id": "E002",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "ticket_id",
+              "data_type": "integer",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A003",
+              "references": null
+            },
+            {
+              "name": "title",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A004",
+              "references": null
+            },
+            {
+              "name": "status",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A005",
+              "references": null
+            }
+          ]
+        },
+        {
+          "name": "Department",
+          "source_entity_id": "E003",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "dept_id",
+              "data_type": "string",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A006",
+              "references": null
+            },
+            {
+              "name": "name",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A007",
+              "references": null
+            }
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "from": "User",
+          "to": "Ticket",
+          "cardinality": "1:N",
+          "source_relationship_id": "R001",
+          "name": "Opens"
+        },
+        {
+          "from": "Department",
+          "to": "Ticket",
+          "cardinality": "1:N",
+          "source_relationship_id": "R002",
+          "name": "AssignedTo"
+        }
+      ],
+      "notes": null
+    }
+  },
+  "provenance": {
+    "generation_method": "hybrid",
+    "template_id": "GEN_TICKET",
+    "annotator_id": "generator_v1",
+    "reviewer_id": null,
+    "review_status": "pending",
+    "guidelines_version": "0.1-draft"
+  },
+  "validation": {
+    "structural_valid": true,
+    "semantic_valid": null,
+    "human_reviewed": false,
+    "notes": "template-generated pilot sample"
+  }
+}

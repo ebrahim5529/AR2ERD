@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "AR2ERD_000004",
+  "scenario_id": "EDU_REG_0004",
+  "metadata": {
+    "domain": "education",
+    "language": "ar",
+    "complexity": "intermediate",
+    "source_type": "hybrid",
+    "erd_level": "logical"
+  },
+  "input": {
+    "requirement_text": "يجب أن يدير نظام الجامعة بيانات الطلاب والمقررات. بحيث يمتلك كل طالب رقماً جامعياًواسماًوبريداً إلكترونياً. على أن يتضمن كل مقرر رقماًواسماً. كما يمكن لكل طالب التسجيل في عدة المقررات، ويضم كل مقرر عدة الطلاب."
+  },
+  "outputs": {
+    "stage_1_entities": {
+      "entities": [
+        {
+          "entity_id": "E001",
+          "name_ar": "طالب",
+          "name_en": "Student",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "الطلاب",
+            "start_char": 32,
+            "end_char": 38,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        },
+        {
+          "entity_id": "E002",
+          "name_ar": "مقرر",
+          "name_en": "Course",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "المقررات",
+            "start_char": 40,
+            "end_char": 48,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "stage_2_attributes": {
+      "entity_attributes": [
+        {
+          "entity_id": "E001",
+          "attributes": [
+            {
+              "attribute_id": "A001",
+              "name_ar": "الرقم الجامعي",
+              "name_en": "student_id",
+              "data_type": "integer",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "رقماً جامعياً",
+                "start_char": 69,
+                "end_char": 82,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A002",
+              "name_ar": "الاسم",
+              "name_en": "name",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "اسماً",
+                "start_char": 83,
+                "end_char": 88,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A003",
+              "name_ar": "البريد الإلكتروني",
+              "name_en": "email",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "بريداً إلكترونياً",
+                "start_char": 89,
+                "end_char": 106,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        },
+        {
+          "entity_id": "E002",
+          "attributes": [
+            {
+              "attribute_id": "A004",
+              "name_ar": "رقم المقرر",
+              "name_en": "course_id",
+              "data_type": "integer",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "رقماً",
+                "start_char": 129,
+                "end_char": 134,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A005",
+              "name_ar": "اسم المقرر",
+              "name_en": "course_name",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "اسماً",
+                "start_char": 135,
+                "end_char": 140,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "stage_3_relationships": {
+      "relationships": [
+        {
+          "relationship_id": "R001",
+          "source_entity_id": "E001",
+          "target_entity_id": "E002",
+          "name_ar": "التسجيل في",
+          "name_en": "Enrolls",
+          "cardinality": "M:N",
+          "cardinality_certainty": "EXPLICIT",
+          "participation": {
+            "E001": "optional",
+            "E002": "optional"
+          },
+          "is_identifying": false,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "التسجيل في",
+            "start_char": 160,
+            "end_char": 170,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "stage_4_erd": {
+      "erd_level": "logical",
+      "entities": [
+        {
+          "name": "Student",
+          "source_entity_id": "E001",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "student_id",
+              "data_type": "integer",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A001",
+              "references": null
+            },
+            {
+              "name": "name",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A002",
+              "references": null
+            },
+            {
+              "name": "email",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A003",
+              "references": null
+            }
+          ]
+        },
+        {
+          "name": "Course",
+          "source_entity_id": "E002",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "course_id",
+              "data_type": "integer",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A004",
+              "references": null
+            },
+            {
+              "name": "course_name",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A005",
+              "references": null
+            }
+          ]
+        },
+        {
+          "name": "StudentCourseLink",
+          "source_entity_id": null,
+          "is_junction": true,
+          "attributes": [
+            {
+              "name": "student_id",
+              "data_type": "integer",
+              "key": "PK_FK",
+              "nullable": false,
+              "source_attribute_id": null,
+              "references": {
+                "entity": "Student",
+                "attribute": "student_id"
+              }
+            },
+            {
+              "name": "course_id",
+              "data_type": "integer",
+              "key": "PK_FK",
+              "nullable": false,
+              "source_attribute_id": null,
+              "references": {
+                "entity": "Course",
+                "attribute": "course_id"
+              }
+            }
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "from": "Student",
+          "to": "StudentCourseLink",
+          "cardinality": "1:N",
+          "source_relationship_id": "R001",
+          "name": "Enrolls"
+        },
+        {
+          "from": "Course",
+          "to": "StudentCourseLink",
+          "cardinality": "1:N",
+          "source_relationship_id": "R001",
+          "name": "Enrolls"
+        }
+      ],
+      "notes": "M:N resolved via junction entity for Logical ERD"
+    }
+  },
+  "provenance": {
+    "generation_method": "hybrid",
+    "template_id": "EDU_REG",
+    "annotator_id": "generator_v1",
+    "reviewer_id": null,
+    "review_status": "pending",
+    "guidelines_version": "0.1-draft"
+  },
+  "validation": {
+    "structural_valid": true,
+    "semantic_valid": null,
+    "human_reviewed": false,
+    "notes": "template-generated pilot sample"
+  }
+}

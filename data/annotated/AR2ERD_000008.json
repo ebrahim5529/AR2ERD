@@ -1,0 +1,392 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "AR2ERD_000008",
+  "scenario_id": "ECOM_ORDER_0008",
+  "metadata": {
+    "domain": "ecommerce",
+    "language": "ar",
+    "complexity": "beginner",
+    "source_type": "hybrid",
+    "erd_level": "logical"
+  },
+  "input": {
+    "requirement_text": "يتيح نظام المتجر الإلكتروني إدارة العملاء والمنتجات. بحيث يمتلك كل عميل رقماًواسماًوبريداً. على أن يتضمن كل منتج رمزاًواسماًوسعراً. كما يمكن لكل عميل طلب عدة المنتجات، ويظهر كل منتج في طلبات عدة العملاء."
+  },
+  "outputs": {
+    "stage_1_entities": {
+      "entities": [
+        {
+          "entity_id": "E001",
+          "name_ar": "عميل",
+          "name_en": "Customer",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "العملاء",
+            "start_char": 34,
+            "end_char": 41,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        },
+        {
+          "entity_id": "E002",
+          "name_ar": "منتج",
+          "name_en": "Product",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "المنتجات",
+            "start_char": 43,
+            "end_char": 51,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "stage_2_attributes": {
+      "entity_attributes": [
+        {
+          "entity_id": "E001",
+          "attributes": [
+            {
+              "attribute_id": "A001",
+              "name_ar": "رقم العميل",
+              "name_en": "customer_id",
+              "data_type": "integer",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "رقماً",
+                "start_char": 72,
+                "end_char": 77,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A002",
+              "name_ar": "الاسم",
+              "name_en": "name",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "اسماً",
+                "start_char": 78,
+                "end_char": 83,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A003",
+              "name_ar": "البريد",
+              "name_en": "email",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "بريداً",
+                "start_char": 84,
+                "end_char": 90,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        },
+        {
+          "entity_id": "E002",
+          "attributes": [
+            {
+              "attribute_id": "A004",
+              "name_ar": "رمز المنتج",
+              "name_en": "product_id",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "رمزاً",
+                "start_char": 113,
+                "end_char": 118,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A005",
+              "name_ar": "اسم المنتج",
+              "name_en": "product_name",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "اسماً",
+                "start_char": 119,
+                "end_char": 124,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A006",
+              "name_ar": "السعر",
+              "name_en": "price",
+              "data_type": "decimal",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "سعراً",
+                "start_char": 125,
+                "end_char": 130,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "stage_3_relationships": {
+      "relationships": [
+        {
+          "relationship_id": "R001",
+          "source_entity_id": "E001",
+          "target_entity_id": "E002",
+          "name_ar": "يطلب",
+          "name_en": "Orders",
+          "cardinality": "M:N",
+          "cardinality_certainty": "EXPLICIT",
+          "participation": {
+            "E001": "optional",
+            "E002": "optional"
+          },
+          "is_identifying": false,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "طلب",
+            "start_char": 150,
+            "end_char": 153,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "stage_4_erd": {
+      "erd_level": "logical",
+      "entities": [
+        {
+          "name": "Customer",
+          "source_entity_id": "E001",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "customer_id",
+              "data_type": "integer",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A001",
+              "references": null
+            },
+            {
+              "name": "name",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A002",
+              "references": null
+            },
+            {
+              "name": "email",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A003",
+              "references": null
+            }
+          ]
+        },
+        {
+          "name": "Product",
+          "source_entity_id": "E002",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "product_id",
+              "data_type": "string",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A004",
+              "references": null
+            },
+            {
+              "name": "product_name",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A005",
+              "references": null
+            },
+            {
+              "name": "price",
+              "data_type": "decimal",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A006",
+              "references": null
+            }
+          ]
+        },
+        {
+          "name": "CustomerProductLink",
+          "source_entity_id": null,
+          "is_junction": true,
+          "attributes": [
+            {
+              "name": "customer_id",
+              "data_type": "integer",
+              "key": "PK_FK",
+              "nullable": false,
+              "source_attribute_id": null,
+              "references": {
+                "entity": "Customer",
+                "attribute": "customer_id"
+              }
+            },
+            {
+              "name": "product_id",
+              "data_type": "string",
+              "key": "PK_FK",
+              "nullable": false,
+              "source_attribute_id": null,
+              "references": {
+                "entity": "Product",
+                "attribute": "product_id"
+              }
+            }
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "from": "Customer",
+          "to": "CustomerProductLink",
+          "cardinality": "1:N",
+          "source_relationship_id": "R001",
+          "name": "Orders"
+        },
+        {
+          "from": "Product",
+          "to": "CustomerProductLink",
+          "cardinality": "1:N",
+          "source_relationship_id": "R001",
+          "name": "Orders"
+        }
+      ],
+      "notes": "M:N resolved via junction entity for Logical ERD"
+    }
+  },
+  "provenance": {
+    "generation_method": "hybrid",
+    "template_id": "ECOM_ORDER",
+    "annotator_id": "generator_v1",
+    "reviewer_id": null,
+    "review_status": "pending",
+    "guidelines_version": "0.1-draft"
+  },
+  "validation": {
+    "structural_valid": true,
+    "semantic_valid": null,
+    "human_reviewed": false,
+    "notes": "template-generated pilot sample"
+  }
+}

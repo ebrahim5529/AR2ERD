@@ -1,0 +1,452 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "AR2ERD_000013",
+  "scenario_id": "BANK_TX_0013",
+  "metadata": {
+    "domain": "banking",
+    "language": "ar",
+    "complexity": "advanced",
+    "source_type": "hybrid",
+    "erd_level": "logical"
+  },
+  "input": {
+    "requirement_text": "يتيح نظام المدفوعات إدارة الحسابات والمعاملات والفروع. بحيث يمتلك كل حساب رقماًوعملة. حيث يكون لكل معاملة رقماًومبلغاًوتاريخاً. بحيث يمتلك كل فرع رمزاًواسماً. ويرتبط كل معاملة بـحساب واحد عبر يُنفَّذ على. ويرتبط كل حساب بـفرع واحد عبر يتبع."
+  },
+  "outputs": {
+    "stage_1_entities": {
+      "entities": [
+        {
+          "entity_id": "E001",
+          "name_ar": "حساب",
+          "name_en": "Account",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "الحسابات",
+            "start_char": 26,
+            "end_char": 34,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        },
+        {
+          "entity_id": "E002",
+          "name_ar": "معاملة",
+          "name_en": "Transaction",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "المعاملات",
+            "start_char": 36,
+            "end_char": 45,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        },
+        {
+          "entity_id": "E003",
+          "name_ar": "فرع",
+          "name_en": "Branch",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "الفروع",
+            "start_char": 47,
+            "end_char": 53,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "stage_2_attributes": {
+      "entity_attributes": [
+        {
+          "entity_id": "E001",
+          "attributes": [
+            {
+              "attribute_id": "A001",
+              "name_ar": "رقم الحساب",
+              "name_en": "account_no",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "رقماً",
+                "start_char": 74,
+                "end_char": 79,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A002",
+              "name_ar": "العملة",
+              "name_en": "currency",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "عملة",
+                "start_char": 80,
+                "end_char": 84,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        },
+        {
+          "entity_id": "E002",
+          "attributes": [
+            {
+              "attribute_id": "A003",
+              "name_ar": "رقم المعاملة",
+              "name_en": "tx_id",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "رقماً",
+                "start_char": 106,
+                "end_char": 111,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A004",
+              "name_ar": "المبلغ",
+              "name_en": "amount",
+              "data_type": "decimal",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "مبلغاً",
+                "start_char": 112,
+                "end_char": 118,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A005",
+              "name_ar": "التاريخ",
+              "name_en": "tx_date",
+              "data_type": "date",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "تاريخاً",
+                "start_char": 119,
+                "end_char": 126,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        },
+        {
+          "entity_id": "E003",
+          "attributes": [
+            {
+              "attribute_id": "A006",
+              "name_ar": "رمز الفرع",
+              "name_en": "branch_code",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "رمزاً",
+                "start_char": 146,
+                "end_char": 151,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A007",
+              "name_ar": "اسم الفرع",
+              "name_en": "branch_name",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "اسماً",
+                "start_char": 152,
+                "end_char": 157,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "stage_3_relationships": {
+      "relationships": [
+        {
+          "relationship_id": "R001",
+          "source_entity_id": "E002",
+          "target_entity_id": "E001",
+          "name_ar": "يُنفَّذ على",
+          "name_en": "PostedOn",
+          "cardinality": "N:1",
+          "cardinality_certainty": "EXPLICIT",
+          "participation": {
+            "E002": "optional",
+            "E001": "optional"
+          },
+          "is_identifying": false,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "يُنفَّذ على",
+            "start_char": 192,
+            "end_char": 203,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        },
+        {
+          "relationship_id": "R002",
+          "source_entity_id": "E001",
+          "target_entity_id": "E003",
+          "name_ar": "يتبع",
+          "name_en": "BelongsTo",
+          "cardinality": "N:1",
+          "cardinality_certainty": "EXPLICIT",
+          "participation": {
+            "E001": "optional",
+            "E003": "optional"
+          },
+          "is_identifying": false,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "يتبع",
+            "start_char": 235,
+            "end_char": 239,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "stage_4_erd": {
+      "erd_level": "logical",
+      "entities": [
+        {
+          "name": "Account",
+          "source_entity_id": "E001",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "account_no",
+              "data_type": "string",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A001",
+              "references": null
+            },
+            {
+              "name": "currency",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A002",
+              "references": null
+            }
+          ]
+        },
+        {
+          "name": "Transaction",
+          "source_entity_id": "E002",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "tx_id",
+              "data_type": "string",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A003",
+              "references": null
+            },
+            {
+              "name": "amount",
+              "data_type": "decimal",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A004",
+              "references": null
+            },
+            {
+              "name": "tx_date",
+              "data_type": "date",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A005",
+              "references": null
+            }
+          ]
+        },
+        {
+          "name": "Branch",
+          "source_entity_id": "E003",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "branch_code",
+              "data_type": "string",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A006",
+              "references": null
+            },
+            {
+              "name": "branch_name",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A007",
+              "references": null
+            }
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "from": "Account",
+          "to": "Transaction",
+          "cardinality": "1:N",
+          "source_relationship_id": "R001",
+          "name": "PostedOn"
+        },
+        {
+          "from": "Branch",
+          "to": "Account",
+          "cardinality": "1:N",
+          "source_relationship_id": "R002",
+          "name": "BelongsTo"
+        }
+      ],
+      "notes": null
+    }
+  },
+  "provenance": {
+    "generation_method": "hybrid",
+    "template_id": "BANK_TX",
+    "annotator_id": "generator_v1",
+    "reviewer_id": null,
+    "review_status": "pending",
+    "guidelines_version": "0.1-draft"
+  },
+  "validation": {
+    "structural_valid": true,
+    "semantic_valid": null,
+    "human_reviewed": false,
+    "notes": "template-generated pilot sample"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ar2erd.local/schemas/relationship_schema.json",
+  "title": "AR2ERD Stage 3 – Relationship",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "relationship_id",
+    "source_entity_id",
+    "target_entity_id",
+    "name_ar",
+    "name_en",
+    "cardinality",
+    "evidence"
+  ],
+  "properties": {
+    "relationship_id": {
+      "type": "string",
+      "pattern": "^R[0-9]{3,}$"
+    },
+    "source_entity_id": { "type": "string", "pattern": "^E[0-9]{3,}$" },
+    "target_entity_id": { "type": "string", "pattern": "^E[0-9]{3,}$" },
+    "name_ar": { "type": "string", "minLength": 1 },
+    "name_en": { "type": "string", "minLength": 1 },
+    "cardinality": {
+      "type": "string",
+      "enum": ["1:1", "1:N", "N:1", "M:N", "unknown"]
+    },
+    "cardinality_certainty": {
+      "type": "string",
+      "enum": [
+        "EXPLICIT",
+        "INFERRED",
+        "UNKNOWN",
+        "NOT_SPECIFIED",
+        "AMBIGUOUS"
+      ]
+    },
+    "participation": {
+      "type": "object",
+      "description": "Separate from cardinality; keys are entity_ids",
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "mandatory",
+          "optional",
+          "unknown",
+          "not_specified",
+          "ambiguous"
+        ]
+      }
+    },
+    "is_identifying": {
+      "type": "boolean",
+      "description": "True for identifying relationship of a weak entity"
+    },
+    "certainty": {
+      "type": "string",
+      "enum": [
+        "EXPLICIT",
+        "INFERRED",
+        "UNKNOWN",
+        "NOT_SPECIFIED",
+        "AMBIGUOUS"
+      ]
+    },
+    "notes": { "type": ["string", "null"] },
+    "evidence": { "$ref": "common_defs.json#/$defs/evidence" }
+  }
+}

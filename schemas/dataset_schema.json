@@ -1,0 +1,426 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ar2erd.local/schemas/dataset_schema.json",
+  "title": "AR2ERD Master Sample Schema v1.0",
+  "description": "One master record holding Arabic requirement text and all four analysis stages for Logical ERD.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sample_id",
+    "scenario_id",
+    "metadata",
+    "input",
+    "outputs",
+    "provenance",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "sample_id": {
+      "type": "string",
+      "pattern": "^AR2ERD_[0-9]{6}$"
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable scenario/template id used for leakage-safe splits"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain", "language", "complexity", "source_type", "erd_level"],
+      "properties": {
+        "domain": {
+          "type": "string",
+          "enum": [
+            "education",
+            "healthcare",
+            "ecommerce",
+            "hr",
+            "banking",
+            "inventory",
+            "library",
+            "projects",
+            "reservations",
+            "general"
+          ]
+        },
+        "language": { "type": "string", "const": "ar" },
+        "complexity": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced", "complex"]
+        },
+        "source_type": {
+          "type": "string",
+          "enum": ["synthetic", "template", "hybrid", "human"]
+        },
+        "erd_level": { "type": "string", "const": "logical" }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement_text"],
+      "properties": {
+        "requirement_text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Original Arabic requirements; evidence offsets refer to this string"
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage_1_entities",
+        "stage_2_attributes",
+        "stage_3_relationships",
+        "stage_4_erd"
+      ],
+      "properties": {
+        "stage_1_entities": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["entities"],
+          "properties": {
+            "entities": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/entity" }
+            }
+          }
+        },
+        "stage_2_attributes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["entity_attributes"],
+          "properties": {
+            "entity_attributes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["entity_id", "attributes"],
+                "properties": {
+                  "entity_id": {
+                    "type": "string",
+                    "pattern": "^E[0-9]{3,}$"
+                  },
+                  "attributes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": { "$ref": "#/$defs/attribute" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "stage_3_relationships": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["relationships"],
+          "properties": {
+            "relationships": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/relationship" }
+            }
+          }
+        },
+        "stage_4_erd": { "$ref": "#/$defs/erd" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generation_method", "review_status"],
+      "properties": {
+        "generation_method": {
+          "type": "string",
+          "enum": ["hybrid", "template", "synthetic", "human"]
+        },
+        "template_id": { "type": ["string", "null"] },
+        "annotator_id": { "type": ["string", "null"] },
+        "reviewer_id": { "type": ["string", "null"] },
+        "review_status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected", "needs_revision"]
+        },
+        "guidelines_version": { "type": ["string", "null"] }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["structural_valid", "semantic_valid", "human_reviewed"],
+      "properties": {
+        "structural_valid": { "type": "boolean" },
+        "semantic_valid": { "type": ["boolean", "null"] },
+        "human_reviewed": { "type": "boolean" },
+        "notes": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_text",
+        "start_char",
+        "end_char",
+        "extraction_method"
+      ],
+      "properties": {
+        "source_text": { "type": "string", "minLength": 1 },
+        "start_char": { "type": "integer", "minimum": 0 },
+        "end_char": { "type": "integer", "minimum": 0 },
+        "extraction_method": {
+          "type": "string",
+          "enum": ["explicit", "inferred"]
+        },
+        "inference_rule": { "type": ["string", "null"] },
+        "confidence": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "certainty": {
+      "type": "string",
+      "enum": [
+        "EXPLICIT",
+        "INFERRED",
+        "UNKNOWN",
+        "NOT_SPECIFIED",
+        "AMBIGUOUS"
+      ]
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity_id",
+        "name_ar",
+        "name_en",
+        "entity_type",
+        "evidence"
+      ],
+      "properties": {
+        "entity_id": { "type": "string", "pattern": "^E[0-9]{3,}$" },
+        "name_ar": { "type": "string", "minLength": 1 },
+        "name_en": { "type": "string", "minLength": 1 },
+        "entity_type": { "type": "string", "enum": ["strong", "weak"] },
+        "owner_entity_id": { "type": ["string", "null"] },
+        "certainty": { "$ref": "#/$defs/certainty" },
+        "notes": { "type": ["string", "null"] },
+        "evidence": { "$ref": "#/$defs/evidence" }
+      }
+    },
+    "attribute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attribute_id",
+        "name_ar",
+        "name_en",
+        "data_type",
+        "key_type",
+        "is_composite",
+        "is_multivalued",
+        "is_derived",
+        "evidence"
+      ],
+      "properties": {
+        "attribute_id": { "type": "string", "pattern": "^A[0-9]{3,}$" },
+        "name_ar": { "type": "string", "minLength": 1 },
+        "name_en": { "type": "string", "minLength": 1 },
+        "data_type": {
+          "type": "string",
+          "enum": [
+            "string",
+            "integer",
+            "decimal",
+            "boolean",
+            "date",
+            "datetime",
+            "text",
+            "unknown"
+          ]
+        },
+        "data_type_certainty": { "$ref": "#/$defs/certainty" },
+        "key_type": {
+          "type": "string",
+          "enum": ["PK", "FK", "PK_FK", "CK", "UNIQUE", "none"]
+        },
+        "is_candidate_key": { "type": "boolean" },
+        "is_unique": { "type": "boolean" },
+        "nullable": { "type": ["boolean", "null"] },
+        "nullable_certainty": { "$ref": "#/$defs/certainty" },
+        "is_composite": { "type": "boolean" },
+        "is_multivalued": { "type": "boolean" },
+        "is_derived": { "type": "boolean" },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name_ar", "name_en"],
+            "properties": {
+              "name_ar": { "type": "string" },
+              "name_en": { "type": "string" },
+              "data_type": { "type": "string" }
+            }
+          }
+        },
+        "derived_from": {
+          "type": ["array", "null"],
+          "items": { "type": "string" }
+        },
+        "references": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "entity_id": { "type": "string" },
+            "attribute_id": { "type": "string" }
+          }
+        },
+        "certainty": { "$ref": "#/$defs/certainty" },
+        "notes": { "type": ["string", "null"] },
+        "evidence": { "$ref": "#/$defs/evidence" }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relationship_id",
+        "source_entity_id",
+        "target_entity_id",
+        "name_ar",
+        "name_en",
+        "cardinality",
+        "evidence"
+      ],
+      "properties": {
+        "relationship_id": {
+          "type": "string",
+          "pattern": "^R[0-9]{3,}$"
+        },
+        "source_entity_id": {
+          "type": "string",
+          "pattern": "^E[0-9]{3,}$"
+        },
+        "target_entity_id": {
+          "type": "string",
+          "pattern": "^E[0-9]{3,}$"
+        },
+        "name_ar": { "type": "string", "minLength": 1 },
+        "name_en": { "type": "string", "minLength": 1 },
+        "cardinality": {
+          "type": "string",
+          "enum": ["1:1", "1:N", "N:1", "M:N", "unknown"]
+        },
+        "cardinality_certainty": { "$ref": "#/$defs/certainty" },
+        "participation": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": [
+              "mandatory",
+              "optional",
+              "unknown",
+              "not_specified",
+              "ambiguous"
+            ]
+          }
+        },
+        "is_identifying": { "type": "boolean" },
+        "certainty": { "$ref": "#/$defs/certainty" },
+        "notes": { "type": ["string", "null"] },
+        "evidence": { "$ref": "#/$defs/evidence" }
+      }
+    },
+    "erd": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entities", "relationships"],
+      "properties": {
+        "erd_level": { "type": "string", "const": "logical" },
+        "entities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "attributes"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "source_entity_id": { "type": ["string", "null"] },
+              "is_junction": { "type": "boolean" },
+              "attributes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name", "key"],
+                  "properties": {
+                    "name": { "type": "string" },
+                    "data_type": { "type": "string" },
+                    "key": {
+                      "type": "string",
+                      "enum": [
+                        "PK",
+                        "FK",
+                        "PK_FK",
+                        "CK",
+                        "UNIQUE",
+                        "none"
+                      ]
+                    },
+                    "nullable": { "type": ["boolean", "null"] },
+                    "source_attribute_id": { "type": ["string", "null"] },
+                    "references": {
+                      "type": ["object", "null"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "entity": { "type": "string" },
+                        "attribute": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "cardinality"],
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" },
+              "cardinality": {
+                "type": "string",
+                "enum": ["1:1", "1:N", "N:1", "M:N", "unknown"]
+              },
+              "source_relationship_id": { "type": ["string", "null"] },
+              "name": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "notes": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

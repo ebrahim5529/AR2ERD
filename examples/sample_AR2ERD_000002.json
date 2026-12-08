@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "AR2ERD_000002",
+  "scenario_id": "LIB_001",
+  "metadata": {
+    "domain": "library",
+    "language": "ar",
+    "complexity": "beginner",
+    "source_type": "hybrid",
+    "erd_level": "logical"
+  },
+  "input": {
+    "requirement_text": "يدير نظام المكتبة بيانات الأعضاء والكتب. لكل عضو رقم عضوية واسم، ولكل كتاب رقماً دولياً وعنواناً. يمكن للعضو استعارة عدة كتب."
+  },
+  "outputs": {
+    "stage_1_entities": {
+      "entities": [
+        {
+          "entity_id": "E001",
+          "name_ar": "عضو",
+          "name_en": "Member",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "الأعضاء",
+            "start_char": 25,
+            "end_char": 32,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        },
+        {
+          "entity_id": "E002",
+          "name_ar": "كتاب",
+          "name_en": "Book",
+          "entity_type": "strong",
+          "owner_entity_id": null,
+          "certainty": "EXPLICIT",
+          "notes": null,
+          "evidence": {
+            "source_text": "الكتب",
+            "start_char": 34,
+            "end_char": 39,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "stage_2_attributes": {
+      "entity_attributes": [
+        {
+          "entity_id": "E001",
+          "attributes": [
+            {
+              "attribute_id": "A001",
+              "name_ar": "رقم العضوية",
+              "name_en": "member_id",
+              "data_type": "integer",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "PK inferred via identifier_phrase_as_pk",
+              "evidence": {
+                "source_text": "رقم عضوية",
+                "start_char": 49,
+                "end_char": 58,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A002",
+              "name_ar": "الاسم",
+              "name_en": "name",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "واسم",
+                "start_char": 59,
+                "end_char": 63,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        },
+        {
+          "entity_id": "E002",
+          "attributes": [
+            {
+              "attribute_id": "A003",
+              "name_ar": "الرقم الدولي",
+              "name_en": "isbn",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "PK",
+              "is_candidate_key": true,
+              "is_unique": true,
+              "nullable": false,
+              "nullable_certainty": "INFERRED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": "Treated as book identifier; PK inferred",
+              "evidence": {
+                "source_text": "رقماً دولياً",
+                "start_char": 75,
+                "end_char": 87,
+                "extraction_method": "explicit",
+                "inference_rule": "identifier_phrase_as_pk",
+                "confidence": null
+              }
+            },
+            {
+              "attribute_id": "A004",
+              "name_ar": "العنوان",
+              "name_en": "title",
+              "data_type": "string",
+              "data_type_certainty": "INFERRED",
+              "key_type": "none",
+              "is_candidate_key": false,
+              "is_unique": false,
+              "nullable": null,
+              "nullable_certainty": "NOT_SPECIFIED",
+              "is_composite": false,
+              "is_multivalued": false,
+              "is_derived": false,
+              "components": [],
+              "derived_from": null,
+              "references": null,
+              "certainty": "EXPLICIT",
+              "notes": null,
+              "evidence": {
+                "source_text": "وعنواناً",
+                "start_char": 88,
+                "end_char": 96,
+                "extraction_method": "explicit",
+                "inference_rule": null,
+                "confidence": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "stage_3_relationships": {
+      "relationships": [
+        {
+          "relationship_id": "R001",
+          "source_entity_id": "E001",
+          "target_entity_id": "E002",
+          "name_ar": "استعارة",
+          "name_en": "Borrows",
+          "cardinality": "M:N",
+          "cardinality_certainty": "AMBIGUOUS",
+          "participation": {
+            "E001": "optional",
+            "E002": "not_specified"
+          },
+          "is_identifying": false,
+          "certainty": "EXPLICIT",
+          "notes": "Text states member may borrow several books; reverse side (book borrowed by many members) not stated → cardinality marked AMBIGUOUS, modeled as M:N for Logical ERD with reviewer note",
+          "evidence": {
+            "source_text": "استعارة",
+            "start_char": 109,
+            "end_char": 116,
+            "extraction_method": "explicit",
+            "inference_rule": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    "stage_4_erd": {
+      "erd_level": "logical",
+      "entities": [
+        {
+          "name": "Member",
+          "source_entity_id": "E001",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "member_id",
+              "data_type": "integer",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A001",
+              "references": null
+            },
+            {
+              "name": "name",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A002",
+              "references": null
+            }
+          ]
+        },
+        {
+          "name": "Book",
+          "source_entity_id": "E002",
+          "is_junction": false,
+          "attributes": [
+            {
+              "name": "isbn",
+              "data_type": "string",
+              "key": "PK",
+              "nullable": false,
+              "source_attribute_id": "A003",
+              "references": null
+            },
+            {
+              "name": "title",
+              "data_type": "string",
+              "key": "none",
+              "nullable": null,
+              "source_attribute_id": "A004",
+              "references": null
+            }
+          ]
+        },
+        {
+          "name": "Loan",
+          "source_entity_id": null,
+          "is_junction": true,
+          "attributes": [
+            {
+              "name": "member_id",
+              "data_type": "integer",
+              "key": "PK_FK",
+              "nullable": false,
+              "source_attribute_id": null,
+              "references": { "entity": "Member", "attribute": "member_id" }
+            },
+            {
+              "name": "isbn",
+              "data_type": "string",
+              "key": "PK_FK",
+              "nullable": false,
+              "source_attribute_id": null,
+              "references": { "entity": "Book", "attribute": "isbn" }
+            }
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "from": "Member",
+          "to": "Loan",
+          "cardinality": "1:N",
+          "source_relationship_id": "R001",
+          "name": "has_loans"
+        },
+        {
+          "from": "Book",
+          "to": "Loan",
+          "cardinality": "1:N",
+          "source_relationship_id": "R001",
+          "name": "has_loans"
+        }
+      ],
+      "notes": "Ambiguous reverse cardinality documented in stage 3; junction used pending human review"
+    }
+  },
+  "provenance": {
+    "generation_method": "hybrid",
+    "template_id": "LIB_TEMPLATE_001",
+    "annotator_id": null,
+    "reviewer_id": null,
+    "review_status": "pending",
+    "guidelines_version": "0.1-draft"
+  },
+  "validation": {
+    "structural_valid": true,
+    "semantic_valid": null,
+    "human_reviewed": false,
+    "notes": "Demonstrates AMBIGUOUS cardinality handling"
+  }
+}

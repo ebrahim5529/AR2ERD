@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "doc_id": "AR_PRE_000001",
+  "language": "ar",
+  "source": "educational",
+  "license": null,
+  "url": null,
+  "text": "تعد قواعد البيانات من العناصر الأساسية في نظم المعلومات، حيث تستخدم لتنظيم البيانات وتخزينها واسترجاعها بكفاءة. يعتمد تصميم قاعدة البيانات الجيد على فهم واضح لمتطلبات النظام وتحديد الكيانات والعلاقات بينها قبل البدء في التنفيذ.",
+  "approx_tokens": null,
+  "notes": "Illustrative pretraining chunk — not counted toward AR2ERD labeled samples"
+}

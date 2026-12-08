@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ar2erd.local/schemas/attribute_schema.json",
+  "title": "AR2ERD Stage 2 – Attribute",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "attribute_id",
+    "name_ar",
+    "name_en",
+    "data_type",
+    "key_type",
+    "is_composite",
+    "is_multivalued",
+    "is_derived",
+    "evidence"
+  ],
+  "properties": {
+    "attribute_id": {
+      "type": "string",
+      "pattern": "^A[0-9]{3,}$"
+    },
+    "name_ar": { "type": "string", "minLength": 1 },
+    "name_en": { "type": "string", "minLength": 1 },
+    "data_type": {
+      "type": "string",
+      "enum": [
+        "string",
+        "integer",
+        "decimal",
+        "boolean",
+        "date",
+        "datetime",
+        "text",
+        "unknown"
+      ]
+    },
+    "data_type_certainty": {
+      "type": "string",
+      "enum": [
+        "EXPLICIT",
+        "INFERRED",
+        "UNKNOWN",
+        "NOT_SPECIFIED",
+        "AMBIGUOUS"
+      ]
+    },
+    "key_type": {
+      "type": "string",
+      "enum": ["PK", "FK", "PK_FK", "CK", "UNIQUE", "none"]
+    },
+    "is_candidate_key": { "type": "boolean", "default": false },
+    "is_unique": { "type": "boolean", "default": false },
+    "nullable": {
+      "type": ["boolean", "null"],
+      "description": "null when not stated in text"
+    },
+    "nullable_certainty": {
+      "type": "string",
+      "enum": [
+        "EXPLICIT",
+        "INFERRED",
+        "UNKNOWN",
+        "NOT_SPECIFIED",
+        "AMBIGUOUS"
+      ]
+    },
+    "is_composite": { "type": "boolean" },
+    "is_multivalued": { "type": "boolean" },
+    "is_derived": { "type": "boolean" },
+    "components": {
+      "type": "array",
+      "description": "Child attribute_ids or inline component names when composite",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name_ar", "name_en"],
+        "properties": {
+          "name_ar": { "type": "string" },
+          "name_en": { "type": "string" },
+          "data_type": { "type": "string" }
+        }
+      }
+    },
+    "derived_from": {
+      "type": ["array", "null"],
+      "items": { "type": "string" },
+      "description": "attribute_ids used when is_derived"
+    },
+    "references": {
+      "type": ["object", "null"],
+      "description": "FK target when key_type includes FK",
+      "additionalProperties": false,
+      "properties": {
+        "entity_id": { "type": "string" },
+        "attribute_id": { "type": "string" }
+      }
+    },
+    "certainty": {
+      "type": "string",
+      "enum": [
+        "EXPLICIT",
+        "INFERRED",
+        "UNKNOWN",
+        "NOT_SPECIFIED",
+        "AMBIGUOUS"
+      ]
+    },
+    "notes": { "type": ["string", "null"] },
+    "evidence": { "$ref": "common_defs.json#/$defs/evidence" }
+  }
+}
