@@ -1,63 +1,17 @@
-# Hugging Face بالعربية — AR2ERD Dataset Engineering
+# Hugging Face — AR2ERD
 
-## قرارات النشر المعتمدة
+## Hub
 
-- البيئة: **VS Code**
-- Hub: **Public** (`AR2ERD-Dataset`) بعد اكتمال المراجعة — محلياً أولاً أثناء البناء
-- التركيز الحالي: Dataset Engineering وليس Tokenizer/تدريب LLM
+Public: `Ebrahim5529/AR2ERD-Dataset` (domain pilot ~1K).  
+Keep **pretraining** corpus in separate Hub repo or dataset config later (e.g. `AR2ERD-Pretraining`) — do not merge with labeled ERD rows.
 
-## أدوات الخط
+## Priority now
 
-| أداة | دور |
-|------|-----|
-| Hugging Face Datasets | تنظيم / تحميل / تقسيم / حفظ |
-| Tokenizers | لاحقاً للعربية |
-| Label Studio (اختياري) | مراجعة توسيم |
-| Hugging Face Hub | إصدارات ونشر Public |
+1. Domain Schema v1.0 + Pilot quality  
+2. Pretraining Schema v1.0 + seed JSONL  
+3. Gradual scale toward 10K domain samples  
+4. Separate general-Arabic collection for 50–100M tokens  
 
-```bash
-pip install datasets pandas pyarrow jsonschema
-```
+## Tools
 
-## Data Pipeline
-
-1. Hybrid Synthetic Generation  
-2. Annotation  
-3. Validation  
-4. HF Datasets structure  
-5. Train/Val/Test (by scenario)  
-6. Ready for PyTorch  
-
-## Master + derived tasks
-
-```
-data/
-├── processed/master_dataset.jsonl
-├── entity_extraction/{train,validation,test}.jsonl
-├── attribute_extraction/{train,validation,test}.jsonl
-├── relationship_extraction/{train,validation,test}.jsonl
-└── erd_generation/{train,validation,test}.jsonl
-```
-
-Illustrative load:
-
-```python
-from datasets import Dataset
-
-data = [...]  # list of master records
-dataset = Dataset.from_list(data)
-dataset.save_to_disk("data/processed/ar2erd")
-```
-
-## HF learning lessons (project-tied)
-
-1. Platform + account  
-2. Datasets structure  
-3. Build Dataset in Python  
-4. Splits  
-5. Publish Public Hub  
-6. Load into PyTorch  
-
-## YouTube / external playlists
-
-Do not rate a playlist without visible video titles. Ask user for titles or screenshot before replacing the curated study path.
+`datasets`, later `tokenizers` / `transformers` for from-scratch training loops in PyTorch.

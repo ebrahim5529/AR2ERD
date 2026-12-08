@@ -1,52 +1,58 @@
 # AR2ERD
 
-**Arabic Requirements to Entity-Relationship Diagrams**
+**Development of a Domain-Specific LLM for Arabic System Requirements to ERD**
 
-PhD dataset and tooling for a domain-specific Arabic LLM that analyzes system requirements and produces **Logical ERD**s.
+Arabic **Decoder-only Transformer from scratch** (Python + PyTorch):  
+General Arabic pretraining → multi-stage System Analysis / Logical ERD specialization.
 
 | Setting | Value |
 |---------|--------|
-| Dataset (Hub) | `AR2ERD-Dataset` (Public after review) |
-| Environment | VS Code |
-| Language | Arabic (`ar`) |
-| Data source | Hybrid synthetic |
-| Design | Multi-stage (Entities → Attributes → Relationships → ERD) |
-| Schema | **v1.0** (under review) |
+| Hub | https://huggingface.co/datasets/Ebrahim5529/AR2ERD-Dataset |
+| Domain schema | `schemas/dataset_schema.json` v1.0 |
+| Pretraining schema | `schemas/pretraining_schema.json` v1.0 |
+| Domain pilot | ~1,000 labeled samples |
+| Domain target | 10,000 high-quality (V2) |
+| Pretraining target | 50–100M Arabic tokens (experimental) |
+| Environment | VS Code (+ Colab for GPU training) |
 
-## Repository layout
+## Dual corpora (do not mix)
+
+| Corpus | Path | Purpose |
+|--------|------|---------|
+| Pretraining | `data/pretraining/` | Learn Arabic |
+| Domain AR2ERD | `data/domain_training/` | Requirements → ERD |
+
+## Layout
 
 ```
 AR2ERD/
-├── schemas/          # JSON Schema (Dataset Schema v1.0)
-├── examples/         # Review samples
-├── data/             # raw → annotated → validated → processed
-├── scripts/          # validation & future HF builders
-├── docs/             # field definitions & annotation guidelines
-├── notebooks/
+├── schemas/
+├── data/
+│   ├── pretraining/
+│   ├── domain_training/
+│   └── raw|annotated|validated|processed/
+├── scripts/
+├── docs/
+├── examples/
 └── README.md
 ```
 
-## Quick start
+## Quick checks
 
 ```bash
-python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
 python scripts/validate_samples.py
+python scripts/validate_jsonl.py
+python scripts/validate_pretraining.py
 ```
 
-## Current milestone
+## Docs
 
-**Dataset Schema v1.0** — review:
-
-1. `schemas/dataset_schema.json`
-2. `docs/field_definitions.md`
-3. `examples/sample_AR2ERD_000001.json` … `000003.json`
-4. `docs/annotation_guidelines.md` (draft)
-
-Do not scale to hundreds of samples until Schema + guidelines are approved.
+- `docs/data_domains_and_structure.md`
+- `docs/sizing_plan.md`
+- `docs/field_definitions.md`
+- `docs/annotation_guidelines.md`
 
 ## Agent skill
 
-Project skill: `.cursor/skills/ar2erd/` (locked research decisions for Cursor agents).
-# AR2ERD
+`.cursor/skills/ar2erd/`

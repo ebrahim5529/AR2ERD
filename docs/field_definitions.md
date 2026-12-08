@@ -28,7 +28,7 @@
 
 | Field | Allowed values |
 |-------|----------------|
-| `domain` | education, healthcare, ecommerce, hr, banking, inventory, library, general |
+| `domain` | education, healthcare, ecommerce, hr, banking, inventory, library, projects, reservations, general |
 | `language` | `ar` |
 | `complexity` | beginner, intermediate, advanced, complex |
 | `source_type` | synthetic, template, hybrid, human |
